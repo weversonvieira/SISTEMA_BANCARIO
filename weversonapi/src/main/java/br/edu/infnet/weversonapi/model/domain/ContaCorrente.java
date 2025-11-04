@@ -1,50 +1,72 @@
 package br.edu.infnet.weversonapi.model.domain;
 
-public class ContaCorrente {
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
-	private String agencia;
-	private String numero;
-	private String titular;
-	private double saldo;
-	private String tipo;
+@Entity
+public class ContaCorrente extends Conta {
 
-	public String getAgencia() {
-		return agencia;
-	}
+    private double limite;
+    private double taxaManutencao;
 
-	public void setAgencia(String agencia) {
-		this.agencia = agencia;
-	}
+    @ManyToOne
+    @JoinColumn(name = "cliente_id")
+    @JsonBackReference
+    protected Cliente cliente;
 
-	public String getNumero() {
-		return numero;
-	}
 
-	public void setNumero(String numero) {
-		this.numero = numero;
-	}
+    public ContaCorrente() {
 
-	public String getTitular() {
-		return titular;
-	}
+    }
 
-	public void setTitular(String titular) {
-		this.titular = titular;
-	}
+    @Override
+    public boolean sacar(double valor) {
+        if (valor <= saldo + limite) {
+            saldo -= valor;
+            return true;
+        }
+        return false;
+    }
 
-	public double getSaldo() {
-		return saldo;
-	}
+    public void descontarTaxa() {
+        saldo -= taxaManutencao;
+    }
 
-	public void setSaldo(double saldo) {
-		this.saldo = saldo;
-	}
+    // Getters e setters
+    public double getLimite() {
+        return limite;
+    }
 
-	public String getTipo() {
-		return tipo;
-	}
+    public double getTaxaManutencao() {
+        return taxaManutencao;
+    }
 
-	public void setTipo(String tipo) {
-		this.tipo = tipo;
-	}
+    public void setLimite(double limite) {
+        this.limite = limite;
+    }
+
+    public void setTaxaManutencao(double taxaManutencao) {
+        this.taxaManutencao = taxaManutencao;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    @Override
+    public String toString() {
+        return "ContaCorrente{" +
+                "numero='" + numero + '\'' +
+                ", saldo=" + saldo +
+                ", limite=" + limite +
+                ", taxaManutencao=" + taxaManutencao +
+                '}';
+    }
+
 }
