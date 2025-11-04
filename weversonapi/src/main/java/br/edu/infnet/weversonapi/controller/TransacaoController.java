@@ -23,4 +23,10 @@ public class TransacaoController {
                                 @RequestParam double valor) {
         return transacaoService.transferir(origem, destino, valor);
     }
+
+    @PostMapping("/depositar")
+    public Transacao depositar(@RequestParam Integer destino,
+            @RequestParam double valor) {
+        return transacaoService.despositar(destino, valor);
+    }
 }

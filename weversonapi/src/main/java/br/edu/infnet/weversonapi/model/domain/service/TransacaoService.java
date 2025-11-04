@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
-public class TransacaoService  {
+public class TransacaoService {
 
     private final ContaRepository contaRepository;
     private final TransacaoRepository transacaoRepository;
@@ -40,6 +40,23 @@ public class TransacaoService  {
         contaRepository.save(destino);
 
         Transacao t = new Transacao(origem, destino, valor, "TRANSFERENCIA");
+        return transacaoRepository.save(t);
+    }
+
+
+    @Transactional
+    public Transacao despositar(Integer idOrigem, double valor) {
+        ContaCorrente origem = contaRepository.findById(idOrigem)
+                .orElseThrow(() -> new RuntimeException("Conta origem não encontrada"));
+
+        if (valor <= 0) {
+            throw new RuntimeException("Valor menor que zero");
+        }
+
+        origem.depositar(valor);
+        contaRepository.save(origem);
+
+        Transacao t = new Transacao(origem, valor, "DEPOSITO");
         return transacaoRepository.save(t);
     }
 }

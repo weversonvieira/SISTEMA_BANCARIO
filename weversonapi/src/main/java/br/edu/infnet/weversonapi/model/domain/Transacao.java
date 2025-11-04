@@ -34,6 +34,14 @@ public class Transacao {
         this.data = LocalDateTime.now();
     }
 
+
+    public Transacao( ContaCorrente destino, double valor, String tipo) {
+        this.contaDestino = destino;
+        this.valor = valor;
+        this.tipo = tipo;
+        this.data = LocalDateTime.now();
+    }
+
     // Getters e setters
     public Integer getId() { return id; }
     public double getValor() { return valor; }

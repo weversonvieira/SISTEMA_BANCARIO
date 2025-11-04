@@ -524,7 +524,7 @@
 			"name": "transacao",
 			"item": [
 				{
-					"name": "New Request",
+					"name": "transferencia",
 					"request": {
 						"auth": {
 							"type": "basic",
@@ -551,7 +551,7 @@
 							}
 						],
 						"url": {
-							"raw": "http://localhost:8080/api/transacoes/transferir?origem=4&destino=2&valor=250.00",
+							"raw": "http://localhost:8080/api/transacoes/transferir?origem=1&destino=2&valor=5000",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -565,7 +565,7 @@
 							"query": [
 								{
 									"key": "origem",
-									"value": "4"
+									"value": "1"
 								},
 								{
 									"key": "destino",
@@ -573,7 +573,66 @@
 								},
 								{
 									"key": "valor",
-									"value": "250.00"
+									"value": "5000"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deposito",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "adminPass",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "admin",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "destino",
+								"value": "1",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "valor",
+								"value": "500",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/transacoes/depositar?destino=1&valor=5000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"transacoes",
+								"depositar"
+							],
+							"query": [
+								{
+									"key": "destino",
+									"value": "1"
+								},
+								{
+									"key": "valor",
+									"value": "5000"
 								}
 							]
 						}
